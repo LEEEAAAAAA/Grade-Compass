@@ -180,3 +180,77 @@ docker compose down -v
 # SonarQube stoppen (Daten bleiben erhalten)
 docker compose -f local/compose.yaml down
 ```
+
+## SonarQube-Analyse ausführen
+
+Alle folgenden Befehle werden im Projekt-Hauptordner ausgeführt, in dem das `Makefile` liegt. Docker Desktop muss laufen.
+
+### 1. SonarQube-Server starten
+
+```bash
+docker compose -f local/compose.yaml up -d
+```
+
+Anschliessend http://localhost:9000 öffnen und warten, bis SonarQube bereit ist.
+
+### 2. Token hinterlegen
+
+In SonarQube einen Analyse-Token erstellen und im aktuellen Terminal setzen:
+
+```bash
+export SONAR_TOKEN='DEIN_TOKEN'
+```
+
+Den Token nicht im Makefile oder im Git-Repository speichern. Eine vorhandene feste Token-Zuweisung im Makefile entfernen.
+
+### 3. Tests und Coverage ausführen
+
+```bash
+make coverage
+```
+
+Dieser Befehl führt die Backend- und Frontend-Tests aus, erstellt Coverage-Berichte und kopiert die Java-Abhängigkeiten für die Analyse.
+
+### 4. SonarScanner mit Docker starten
+
+```bash
+docker run --rm \
+  -e SONAR_HOST_URL="http://sonarqube:9000" \
+  -e SONAR_TOKEN \
+  --network sonar-net \
+  -v "$PWD:/usr/src" \
+  -u "$(id -u):$(id -g)" \
+  sonarsource/sonar-scanner-cli
+```
+
+Voraussetzung ist eine passende Scanner-Konfiguration, beispielsweise eine `sonar-project.properties` im Projekt-Hauptordner. Darin werden unter anderem der Project Key, die Quellcode-Pfade und die Pfade zu den Coverage-Berichten festgelegt.
+
+| Option | Bedeutung |
+|---|---|
+| `--rm` | Entfernt den Scanner-Container nach dem Durchlauf. |
+| `-e SONAR_HOST_URL` | Adresse des SonarQube-Servers aus Sicht des Scanner-Containers. |
+| `-e SONAR_TOKEN` | Übergibt den Token aus dem aktuellen Terminal an den Container. |
+| `--network sonar-net` | Verbindet den Scanner mit dem Docker-Netzwerk des SonarQube-Servers. |
+| `-v "$PWD:/usr/src"` | Stellt den aktuellen Projektordner im Container bereit. |
+| `-u "$(id -u):$(id -g)"` | Führt den Scanner mit der Benutzer- und Gruppen-ID des lokalen Benutzers aus. |
+
+Innerhalb des Scanner-Containers verweist `localhost` auf den Scanner selbst. Deshalb wird der SonarQube-Server über `http://sonarqube:9000` angesprochen. Im Browser bleibt die Adresse http://localhost:9000.
+
+### Alternative: Analyse über das Makefile
+
+Die Schritte 3 und 4 lassen sich mit einem Befehl ausführen:
+
+```bash
+make linting SONAR_HOST_URL=http://sonarqube:9000
+```
+
+Das Target `linting` führt zuerst `coverage` aus und startet danach den SonarScanner. Der SonarQube-Server muss bereits laufen.
+
+Trotz des Namens führt dieses Target kein ESLint aus. Das Frontend-Linting wird separat gestartet:
+
+```bash
+cd frontend
+npm run lint
+```
+
+Nach erfolgreicher Verarbeitung der Analyse stehen die Ergebnisse unter http://localhost:9000 im jeweiligen Projekt bereit.

@@ -1,0 +1,36 @@
+name: Backend Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test_backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: m324-grade-compass-main/backend
+
+    steps:
+      - name: Code laden
+        uses: actions/checkout@v4
+
+      - name: Java einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: m324-grade-compass-main/backend/pom.xml
+
+      - name: Maven Wrapper ausführbar machen
+        run: chmod +x mvnw
+
+      - name: Backend testen
+        run: ./mvnw --batch-mode test -Dspring.docker.compose.enabled=false

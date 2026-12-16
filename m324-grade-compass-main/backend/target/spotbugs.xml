@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<BugCollection version='4.10.5' threshold='medium' effort='default'><Error></Error><Project><SrcDir>/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java</SrcDir><SrcDir>/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/target/generated-sources/annotations</SrcDir><SrcDir>/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java</SrcDir></Project></BugCollection>

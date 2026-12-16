@@ -1,0 +1,18 @@
+#Wed Dec 16 14:40:53 CET 2026
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/CorsConfig.java=1795004888192
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/GradeCompassApplication.java=1795004888192
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/CreateGradeRequest.java=1795004888193
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/Grade.java=1797428425506
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeController.java=1797428425506
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeRepository.java=1795004888193
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeResponse.java=1795004888193
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeService.java=1797428425506
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/CreateSubjectRequest.java=1795004888193
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/Subject.java=1797428425506
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectController.java=1797428425506
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectRepository.java=1795004888194
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectResponse.java=1795004888194
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectService.java=1795004888194
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/resources/application.properties=1795004888194
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/resources/application.properties=1795004888195
+configuration*?=1C11BDF7D20A8BA71D21947FEEE4E37116496B68

@@ -1,0 +1,7 @@
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/GradeCompassApplicationTests.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/grade/GradeServiceTest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/subject/CreateSubjectRequestTest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/subject/SubjectControllerTest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/subject/SubjectIntegrationTest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/subject/SubjectRepositoryTest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/java/ch/bbzw/m324/grade_compass/subject/SubjectServiceTest.java

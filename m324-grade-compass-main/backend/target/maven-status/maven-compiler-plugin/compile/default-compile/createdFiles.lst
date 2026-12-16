@@ -1,0 +1,14 @@
+ch/bbzw/m324/grade_compass/CorsConfig.class
+ch/bbzw/m324/grade_compass/grade/GradeController.class
+ch/bbzw/m324/grade_compass/subject/SubjectRepository.class
+ch/bbzw/m324/grade_compass/subject/SubjectController.class
+ch/bbzw/m324/grade_compass/GradeCompassApplication.class
+ch/bbzw/m324/grade_compass/subject/SubjectService.class
+ch/bbzw/m324/grade_compass/grade/GradeResponse.class
+ch/bbzw/m324/grade_compass/subject/Subject.class
+ch/bbzw/m324/grade_compass/grade/GradeService.class
+ch/bbzw/m324/grade_compass/grade/Grade.class
+ch/bbzw/m324/grade_compass/grade/CreateGradeRequest.class
+ch/bbzw/m324/grade_compass/subject/SubjectResponse.class
+ch/bbzw/m324/grade_compass/subject/CreateSubjectRequest.class
+ch/bbzw/m324/grade_compass/grade/GradeRepository.class

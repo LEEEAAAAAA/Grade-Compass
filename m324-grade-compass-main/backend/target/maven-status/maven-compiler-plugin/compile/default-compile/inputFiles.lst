@@ -1,0 +1,14 @@
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/CorsConfig.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/GradeCompassApplication.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/CreateGradeRequest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/Grade.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeController.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeRepository.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeResponse.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeService.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/CreateSubjectRequest.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/Subject.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectController.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectRepository.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectResponse.java
+/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectService.java

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="13.5.0">
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/Subject.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectController.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectRepository.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectResponse.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/CreateSubjectRequest.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/subject/SubjectService.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeResponse.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/CreateGradeRequest.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeController.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeService.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/Grade.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/grade/GradeRepository.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/GradeCompassApplication.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/java/ch/bbzw/m324/grade_compass/CorsConfig.java">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/main/resources/application.properties">
+</file>
+<file name="/Users/lennyamstutz/Documents/Schule/M324/Projekt/m324-grade-compass-main/backend/src/test/resources/application.properties">
+</file>
+</checkstyle>

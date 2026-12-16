@@ -33,7 +33,7 @@ export class Dashboard implements OnInit {
   protected readonly error = signal<string | null>(null);
 
   // Lint-Demo: ueberfluessige Typangabe (@typescript-eslint/no-inferrable-types).
-  protected reloadCount: number = 0;
+  protected reloadCount = 0;
 
   protected readonly rows = computed<SubjectRow[]>(() =>
     this.subjects().map((subject) => {

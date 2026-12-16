@@ -1,0 +1,7 @@
+ch/bbzw/m324/grade_compass/subject/CreateSubjectRequestTest.class
+ch/bbzw/m324/grade_compass/subject/SubjectServiceTest.class
+ch/bbzw/m324/grade_compass/GradeCompassApplicationTests.class
+ch/bbzw/m324/grade_compass/subject/SubjectIntegrationTest.class
+ch/bbzw/m324/grade_compass/subject/SubjectControllerTest.class
+ch/bbzw/m324/grade_compass/subject/SubjectRepositoryTest.class
+ch/bbzw/m324/grade_compass/grade/GradeServiceTest.class

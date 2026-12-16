@@ -3,5 +3,3 @@ WORKDIR /app
 COPY --chmod=755 target/grade-compass /app/grade-compass
 EXPOSE 8080
 ENTRYPOINT ["/app/grade-compass"]
-
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]

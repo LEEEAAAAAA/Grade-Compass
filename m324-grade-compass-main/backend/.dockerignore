@@ -1,4 +1,5 @@
-target
+target/*
+!target/grade-compass
 .git
 .idea
 *.iml

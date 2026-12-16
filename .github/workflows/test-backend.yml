@@ -1,0 +1,35 @@
+name: Backend Tests
+
+on:
+  workflow_call:
+
+jobs:
+  test:
+    name: JUnit und JaCoCo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: m324-grade-compass-main/backend/pom.xml
+
+      - name: Backend mit H2 testen
+        run: make -C m324-grade-compass-main test
+
+      - name: Testresultate und Abdeckung speichern
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            m324-grade-compass-main/backend/target/site/jacoco/
+            m324-grade-compass-main/backend/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 7

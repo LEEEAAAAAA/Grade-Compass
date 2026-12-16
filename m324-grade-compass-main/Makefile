@@ -1,42 +1,54 @@
-SONAR_HOST_URL ?= http://localhost:9000
-SONAR_NETWORK ?= sonar-net
-SONAR_TOKEN ?= squ_6789d000de7605a58164c9e63ef110508c9f7e58
 
-.PHONY: test clean coverage linting docker docker-build-stage docker-clean
- 
-test:
-	cd backend && ./mvnw test
- 
-clean:
-	cd backend && rm -rf target
+test-frontend: install-frontend
+	cd frontend && npm test -- --watch=false
 
-coverage:
-	mvn -f backend/pom.xml test
-	mvn -f backend/pom.xml dependency:copy-dependencies -DoutputDirectory=target/dependency
-	cd frontend && npx ng test --no-watch --coverage --coverage-reporters lcovonly
+build-frontend: install-frontend
+	cd frontend && npm run build -- --configuration production
 
-linting: coverage
-	docker run --rm \
-		-e SONAR_HOST_URL="$(SONAR_HOST_URL)" \
-		-e SONAR_TOKEN="$(SONAR_TOKEN)" \
-		--network $(SONAR_NETWORK) \
-		-v .:/usr/src \
-		-u $$(id -u):$$(id -g) \
-		sonarsource/sonar-scanner-cli
+eslint: install-frontend
+	cd frontend && npm run lint
 
-docker:
-	docker build --progress=plain -t grade-compass-backend:latest backend
+# Docker und GraalVM
+native-deps:
+	sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev
 
-docker-build-stage:
-	docker build --progress=plain --target build -t grade-compass-backend:build backend
+native:
+	$(MVN) -Pnative -DskipTests -Djacoco.skip=true native:compile
 
-docker-clean:
-	@if docker container inspect grade-compass-backend > /dev/null 2>&1; then \
-		docker rm -f grade-compass-backend || exit 1; \
-	fi
-	docker compose -p backend -f backend/compose.yaml down
-	@for image in grade-compass-backend:latest grade-compass-backend:build; do \
-		if docker image inspect "$$image" > /dev/null 2>&1; then \
-			docker image rm "$$image" || exit 1; \
-		fi; \
-	done
+image: native
+	docker build -t $(VERSION) -t $(IMAGE):latest \
+		--label org.opencontainers.image.source=https://github.com/LEEEAAAAAA/Grade-Compass backend
+
+test-image:
+	@set -eu; \
+	export COMPOSE_PROJECT_NAME="gc-test-$$(openssl rand -hex 8)"; \
+	export DB_PASSWORD="$$(openssl rand -hex 24)" BACKEND_PORT=18080 BACKEND_IMAGE=$(VERSION); \
+	trap '$(COMPOSE) down --volumes' EXIT; \
+	$(COMPOSE) up -d --wait --wait-timeout 100; \
+	$(CURL) -o /dev/null http://127.0.0.1:18080/api/subjects
+
+# Veröffentlichung
+check-main:
+	@test "$$GITHUB_EVENT_NAME" = push && test "$$GITHUB_REF" = refs/heads/main
+
+push: check-main
+	@printf '%s' "$$REGISTRY_TOKEN" | docker login ghcr.io -u "$$REGISTRY_USER" --password-stdin
+	docker push $(VERSION)
+	docker push $(IMAGE):latest
+
+deploy: check-main
+	bash ci/deploy.sh $(VERSION)
+
+smoke-test: SHELL := /bin/bash
+smoke-test:
+	@set -o pipefail; \
+	$(CURL) --proto '=https' "$${API_URL%/}/api/subjects" \
+		| jq -es 'length == 1 and (.[0] | type == "array")' >/dev/null
+
+build-pages: install-frontend
+	@set -eu; cd frontend; \
+	backup=$$(mktemp); cp -p src/environments/environment.ts "$$backup"; \
+	trap 'mv "$$backup" src/environments/environment.ts' EXIT; \
+	node ../ci/pages.mjs; \
+	npm run build -- --configuration production --base-href /Grade-Compass/; \
+	cp dist/frontend/browser/index.html dist/frontend/browser/404.html

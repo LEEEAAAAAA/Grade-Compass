@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Nur die per Spring-Konstruktor injizierten Abhängigkeiten ausnehmen. -->
+    <Match>
+        <Class name="~ch\.bbzw\.m324\.grade_compass\.(CorsConfig|(grade|subject)\.(Grade|Subject)(Controller|Service))"/>
+        <Method name="&lt;init&gt;"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

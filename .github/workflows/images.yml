@@ -1,0 +1,27 @@
+name: Images ausprobieren
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hi_alpine:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine
+    steps:
+      - name: Begrüssung
+        run: echo "Hallo von hi_alpine"
+
+  hi_busybox:
+    runs-on: ubuntu-latest
+    container:
+      image: busybox
+    steps:
+      - name: Begrüssung
+        run: echo "Hallo von hi_busybox"
+
+  hi_default:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Begrüssung
+        run: echo "Hallo von hi_default"

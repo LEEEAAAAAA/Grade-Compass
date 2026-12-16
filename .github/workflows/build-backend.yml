@@ -1,0 +1,32 @@
+name: Backend Build
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    name: Spring Boot JAR
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: m324-grade-compass-main/backend/pom.xml
+
+      - name: Ausführbares JAR bauen
+        run: make -C m324-grade-compass-main build-backend
+
+      - name: JAR speichern
+        uses: actions/upload-artifact@v7
+        with:
+          name: grade-compass-jar
+          path: m324-grade-compass-main/backend/target/grade-compass-*.jar
+          if-no-files-found: error
+          retention-days: 7

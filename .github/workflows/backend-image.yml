@@ -1,0 +1,41 @@
+name: Backend Image
+
+on:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+
+jobs:
+  image:
+    name: GraalVM und Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          distribution: graalvm
+          java-version: '25'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: maven
+
+      - name: Native Build vorbereiten
+        run: make -C m324-grade-compass-main native-deps
+
+      - name: Native Executable und Docker-Image bauen
+        run: make -C m324-grade-compass-main image
+
+      - name: Image mit PostgreSQL testen
+        run: make -C m324-grade-compass-main test-image
+
+      - name: Commit-Tag und latest nach GHCR hochladen
+        if: inputs.publish && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: make -C m324-grade-compass-main push

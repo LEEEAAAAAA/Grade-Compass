@@ -1,0 +1,62 @@
+name: Linting
+
+on:
+  workflow_call:
+
+jobs:
+  backend:
+    name: Checkstyle, PMD und SpotBugs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: m324-grade-compass-main/backend/pom.xml
+
+      - name: Checkstyle
+        run: make -C m324-grade-compass-main checkstyle
+
+      - name: PMD
+        if: ${{ !cancelled() }}
+        run: make -C m324-grade-compass-main pmd
+
+      - name: SpotBugs und Find Security Bugs
+        if: ${{ !cancelled() }}
+        run: make -C m324-grade-compass-main spotbugs
+
+      - name: Java-Prüfberichte speichern
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-reports
+          path: |
+            m324-grade-compass-main/backend/target/checkstyle-result.xml
+            m324-grade-compass-main/backend/target/pmd.xml
+            m324-grade-compass-main/backend/target/spotbugsXml.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+  frontend:
+    name: ESLint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: m324-grade-compass-main/frontend/package-lock.json
+
+      - name: Angular-Templates und TypeScript prüfen
+        run: make -C m324-grade-compass-main eslint

@@ -1,0 +1,23 @@
+name: Frontend Tests
+
+on:
+  workflow_call:
+
+jobs:
+  test:
+    name: Angular und Vitest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: m324-grade-compass-main/frontend/package-lock.json
+
+      - name: Angular ohne Watch-Modus testen
+        run: make -C m324-grade-compass-main test-frontend

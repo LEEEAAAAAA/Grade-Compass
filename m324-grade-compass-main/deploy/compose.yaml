@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gcdb
+      POSTGRES_USER: gcdbUser
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD fehlt}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gcdbUser -d gcdb"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+
+  backend:
+    image: ${BACKEND_IMAGE:?BACKEND_IMAGE fehlt}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/gcdb
+      DB_USER: gcdbUser
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD fehlt}
+      SPRING_DOCKER_COMPOSE_ENABLED: "false"
+      SPRING_APPLICATION_JSON: '{"app.cors.allowed-origins":"https://leeeaaaaaa.github.io"}'
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+
+volumes:
+  pgdata:

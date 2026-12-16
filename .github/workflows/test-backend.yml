@@ -1,36 +1,35 @@
 name: Backend Tests
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
-
-permissions:
-  contents: read
+  workflow_call:
 
 jobs:
-  test_backend:
+  test:
+    name: JUnit und JaCoCo
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: m324-grade-compass-main/backend
-
     steps:
-      - name: Code laden
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
-      - name: Java einrichten
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
           cache: maven
           cache-dependency-path: m324-grade-compass-main/backend/pom.xml
 
-      - name: Maven Wrapper ausführbar machen
-        run: chmod +x mvnw
+      - name: Backend mit H2 testen
+        run: make -C m324-grade-compass-main test
 
-      - name: Backend testen
-        run: ./mvnw --batch-mode test -Dspring.docker.compose.enabled=false
+      - name: Testresultate und Abdeckung speichern
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            m324-grade-compass-main/backend/target/site/jacoco/
+            m324-grade-compass-main/backend/target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 7

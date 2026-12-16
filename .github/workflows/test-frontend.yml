@@ -1,35 +1,23 @@
 name: Frontend Tests
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
-
-permissions:
-  contents: read
+  workflow_call:
 
 jobs:
-  test_frontend:
+  test:
+    name: Angular und Vitest
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: m324-grade-compass-main/frontend
-
     steps:
-      - name: Code laden
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
-      - name: Node.js einrichten
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: m324-grade-compass-main/frontend/package-lock.json
 
-      - name: Abhängigkeiten installieren
-        run: npm ci
-
-      - name: Frontend testen
-        run: npm test -- --watch=false
+      - name: Angular ohne Watch-Modus testen
+        run: make -C m324-grade-compass-main test-frontend

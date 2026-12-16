@@ -1,0 +1,99 @@
+name: Grade Compass
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Ältere Branch-Tests abbrechen. Laufende Releases auf main fertigstellen.
+concurrency:
+  group: grade-compass-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test_backend:
+    uses: ./.github/workflows/test-backend.yml
+
+  test_frontend:
+    uses: ./.github/workflows/test-frontend.yml
+
+  lint:
+    uses: ./.github/workflows/lint.yml
+
+  build_backend:
+    uses: ./.github/workflows/build-backend.yml
+
+  build_frontend:
+    uses: ./.github/workflows/build-frontend.yml
+    with:
+      pages: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' }}
+
+  # Branches, Pull Requests und manuelle Tests haben keine Schreibrechte für GHCR.
+  check_image:
+    needs: [test_backend, build_backend]
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+    uses: ./.github/workflows/backend-image.yml
+
+  publish_image:
+    needs: [test_backend, test_frontend, lint, build_backend, build_frontend]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/backend-image.yml
+    with:
+      publish: true
+
+  deploy_backend:
+    name: Backend auf dem Server starten
+    needs: publish_image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      packages: read
+    environment:
+      name: production
+      url: ${{ vars.API_URL }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Compose übertragen und Image des Commits starten
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: make -C m324-grade-compass-main deploy
+
+      - name: Öffentliche API prüfen
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: make -C m324-grade-compass-main smoke-test
+
+  deploy_pages:
+    name: Angular auf GitHub Pages veröffentlichen
+    needs: [build_frontend, deploy_backend]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Geprüftes Pages-Artefakt veröffentlichen
+        id: pages
+        uses: actions/deploy-pages@v4

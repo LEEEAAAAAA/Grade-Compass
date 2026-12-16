@@ -1,35 +1,49 @@
 name: Frontend Build
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
-
-permissions:
-  contents: read
+  workflow_call:
+    inputs:
+      pages:
+        type: boolean
+        default: false
 
 jobs:
-  build_frontend:
+  build:
+    name: Angular Production Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: m324-grade-compass-main/frontend
-
     steps:
-      - name: Code laden
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
-      - name: Node.js einrichten
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: m324-grade-compass-main/frontend/package-lock.json
 
-      - name: Abhängigkeiten installieren
-        run: npm ci
+      - name: Angular bauen
+        if: ${{ !inputs.pages }}
+        run: make -C m324-grade-compass-main build-frontend
 
-      - name: Frontend bauen
-        run: npm run build -- --configuration production
+      - name: Angular für die Projektseite bauen
+        if: inputs.pages
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: make -C m324-grade-compass-main build-pages
+
+      - name: Browser-Dateien speichern
+        if: ${{ !inputs.pages }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: angular-browser
+          path: m324-grade-compass-main/frontend/dist/frontend/browser/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Pages-Artefakt vorbereiten
+        if: inputs.pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: m324-grade-compass-main/frontend/dist/frontend/browser/

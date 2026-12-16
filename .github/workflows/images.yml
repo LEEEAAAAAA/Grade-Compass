@@ -1,7 +1,6 @@
 name: Images ausprobieren
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
